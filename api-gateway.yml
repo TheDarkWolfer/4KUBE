@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+
+kind: Deployment
+metadata:
+  name: fleetman-api-gateway
+
+spec:
+  replicas: 1
+  
+  selector:
+    matchLabels:
+      app: fleetman-api-gateway
+  
+  template:
+    # On définit le nom de l'appli pour savoir où elle est dans l'orchestration
+    metadata:
+      labels:
+        app: fleetman-api-gateway
+    
+    spec:
+      
+      # <insérer le segment du compose ^^>
+      containers:
+        - name: api-gateway
+          image: supinfo4kube/api-gateway:1.0.1
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: production-microservice

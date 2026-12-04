@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: fleetman-webapp
+
+spec:
+  # Si : l'appli web se fait régulièrement DDoS
+  # Alors : Augmenter le nombre de réplicas
+  #         Mettre en place des mesures anti-DDoS
+  # Sinon :
+  #         pas touche.
+  replicas: 1
+  
+  selector:
+    matchLabels:
+      app: fleetman-webapp
+  
+  template:
+    metadata:
+      labels:
+        app: fleetman-webapp
+    
+    spec:
+      containers:
+        - name: web-app
+          image: supinfo4kube/web-app:1.0.0
+          ports:
+            - containerPort: 80
+            # ! Privilégier l'utilisation d'un reverse proxy, 
+            # le HTTP c'est plus trop en vogue en 2026 !
