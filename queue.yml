@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+
+# Déploiement pour le microservice queue
+
+metadata:
+  name: fleetman-queue
+
+spec:
+
+  # Juste un, pour l'instant ; on en mettra plus si besoin est plus tard ("pour pas qu'iel se sente seul.e", ça passe comme raison ?)
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: fleetman-queue
+
+  template:
+    metadata:
+      labels:
+        app: fleetman-queue
+    
+    # Le conteneur en lui-même, récupéré depuis le p'tit docker compose ^ᴗ^
+    spec:
+      containers:
+        - name: queue
+          image: supinfo4kube/queue:1.0.1
+          ports:
+            - containerPort: 8161
+            - containerPort: 61616
