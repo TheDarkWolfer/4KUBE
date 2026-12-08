@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: fleetman-mongodb
+
+
+spec:
+  # Techniquement on peut en avoir plus d'une, et avoir de la réplication,
+  # mais là c'est ~out of scope~
+  replicas: 1
+  
+  selector:
+    matchLabels:
+      app: fleetman-mongodb
+  
+  template:
+    metadata:
+      labels:
+        app: fleetman-mongodb
+  
+    # Seule image qui n'est pas du répertoire de supinfo, on prend la version 
+    # officielle du coup ^^
+    spec:
+      containers:
+        - name: mongodb
+          image: mongo:3.6.23
+          ports:
+            - containerPort: 27017
