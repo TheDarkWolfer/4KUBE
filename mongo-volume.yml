@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: PersistentVolume
+
+# Volume persistent pour la MongoDB, histoire de pas
+# se retrouver avec un dataset vide à chaque fois •⤙•
+metadata:
+  name: mongo-pv
+spec:
+  capacity:
+    # 1G de stockage, ajustable si besoin est plus tard
+    storage: 1Gi
+  accessModes:
+    # Seul un node peut le monter en read-write, les autres
+    # sont limités à la lecture simple ; vu que seule la DB doit
+    # y toucher, ça sera elle qui aura le read-write
+    - ReadWriteOnce
+  hostPath:
+    # Ça aussi, ajuster au nécessaire
+    path: /mnt/data/mongo
+
+---
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+
+# Demande de stockage que fera l'appli pour accéder au PersistenVolume
+# ci-dessus ; caractéristiques répétées, du coup ^^'
+metadata:
+  name: mongo-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  volumeName: mongo-pv
+  storageClassName: ""
