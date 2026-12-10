@@ -2,9 +2,9 @@
 
 ## Manifestes
 - [x] Deployments (6 composants)
-- [ ] Services : ClusterIP en interne, NodePort pour la webapp
-- [ ] MongoDB
-- [ ] Réplicas + anti-affinity pour la dispo (webapp, gateway, tracker)
+- [x] Services : ClusterIP en interne, NodePort pour la webapp
+- [x] MongoDB
+- [x] Réplicas + anti-affinity pour la dispo (webapp, gateway, tracker)
 
 ## Cluster
 - [ ] 3 VMs : 1 master, 2 workers

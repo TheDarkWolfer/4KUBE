@@ -6,7 +6,7 @@ metadata:
   name: fleetman-position-tracker
 
 spec:
-  replicas: 1 # Un seul. C'est tout, pour le moment~
+  replicas: 2 # Un- Euh... Deux seul. C'est tout, pour le moment <_<
 
   selector:
     matchLabels:
@@ -19,6 +19,19 @@ spec:
         app: fleetman-position-tracker
     
     spec:
+
+      # Block affinity qui permet de séparer correctement les pods dans
+      # le cluster ദ്ദിˆ𐃷ˆ✧ 
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: fleetman-position-tracker
+                topologyKey: kubernetes.io/hostname 
+
       containers:
         - name: position-tracker
           image: supinfo4kube/position-tracker:1.0.1

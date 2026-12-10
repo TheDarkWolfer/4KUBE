@@ -10,7 +10,8 @@ spec:
   #         Mettre en place des mesures anti-DDoS
   # Sinon :
   #         pas touche.
-  replicas: 1
+  # (Update : 2 réplicas, pour survivre à la perte d'un worker)
+  replicas: 2
   
   selector:
     matchLabels:
@@ -22,6 +23,19 @@ spec:
         app: fleetman-webapp
     
     spec:
+      # Anti-affinity : on demande à Kubernetes de ne pas mettre
+      # deux pods webapp sur le même node ╭ರ_•́ (si un worker tombe, 
+      # il en reste un ailleurs). "preferred" = souhaité, pas obligatoire
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: fleetman-webapp
+                topologyKey: kubernetes.io/hostname
+
       containers:
         - name: web-app
           image: supinfo4kube/web-app:1.0.0

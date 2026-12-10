@@ -22,19 +22,25 @@ spec:
     # Seule image qui n'est pas du répertoire de supinfo, on prend la version 
     # officielle du coup ^^
     spec:
+      # Le hostPath est lié à un node : on fixe Mongo sur le worker
+      # étiqueté "role=mongo" pour retrouver toujours les mêmes données
+      nodeSelector:
+        role: mongo
+
       containers:
         - name: mongodb
           image: mongo:3.6.23
           ports:
             - containerPort: 27017
 
-      # Volume mont pour la persistence de la DB ;
-      # voir `mongo-volume.yml` pour la config en
-      # détails ^﹏^
-      volumeMounts:
-        - name: mongo-data
-          mountPath: /data/db
+          # Volume mont pour la persistence de la DB ;
+          # voir `mongo-volume.yml` pour la config en
+          # détails ^﹏^
+          volumeMounts:
+            - name: mongo-data
+              mountPath: /data/db
+
       volumes:
         - name: mongo-data
           persistentVolumeClaim:
-          claimName: mongo-pvc
+            claimName: mongo-pvc
