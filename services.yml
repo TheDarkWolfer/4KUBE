@@ -78,6 +78,10 @@ spec:
 #! les services, pour éviter de les appeler directement
 #! depuis la webapp, entre autres pour des raisons de 
 #! sécurité !
+# Update : la webapp tourne dans le navigateur, donc la gateway doit
+# être joignable depuis l'extérieur du cluster : NodePort 30020
+# (comme le port publié dans le docker-compose) (non j'avais pas oublié
+# ce détail vous avez aucune preuve :p )
 apiVersion: v1
 kind: Service
 
@@ -85,7 +89,7 @@ metadata:
   name: fleetman-api-gateway
 
 spec:
-  type: ClusterIP
+  type: NodePort
   
   selector:
     app: fleetman-api-gateway
@@ -93,6 +97,7 @@ spec:
   ports:
     - port: 8080
       targetPort: 8080
+      nodePort: 30020
 
 
 ---
